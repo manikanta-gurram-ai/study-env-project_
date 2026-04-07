@@ -1,0 +1,48 @@
+id: smart-study-planner
+name: Smart Study Planner RL Environment
+
+description: >
+  A reinforcement learning environment where an agent learns to optimize study planning
+  by selecting subjects efficiently under time and energy constraints.
+
+entry_point: study_env:StudyEnv
+
+interfaces:
+  reset:
+    description: Reset environment with difficulty level
+    inputs:
+      level:
+        type: string
+        enum: ["easy", "medium", "hard"]
+    outputs:
+      state:
+        type: integer
+
+  step:
+    description: Take action and move environment
+    inputs:
+      action:
+        type: integer
+    outputs:
+      state:
+        type: integer
+      reward:
+        type: number
+      done:
+        type: boolean
+
+  state:
+    description: Get current state
+    outputs:
+      state:
+        type: integer
+
+grading:
+  method: custom
+  description: >
+    Score based on subject diversity and remaining energy
+
+tags:
+  - reinforcement-learning
+  - education
+  - planning`
